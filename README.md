@@ -1,8 +1,11 @@
 # img2art
-Turn images into ascii art
 
-### Steps to run
-`python img2art.py sample.bmp`
+Turn images into ASCII art in the browser. Plain HTML, CSS and JavaScript, with no dependencies and no build step. Images are processed locally and never uploaded.
 
-### TODO
-- add more things to this list
+## Run
+
+```sh
+python3 -m http.server
+```
+
+Then open http://localhost:8000, choose an image or click **Use sample**, and adjust the width and threshold.

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>img2art</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>img2art</h1>
+  <p>Turn images into ASCII art. Your image stays in your browser.</p>
+
+  <div class="controls">
+    <label>Image <input type="file" id="file" accept="image/*"></label>
+    <button type="button" id="sample">Use sample</button>
+    <label>Width <input type="range" id="width" min="20" max="200" value="60"></label>
+    <label>Threshold <input type="range" id="threshold" min="1" max="255" value="15"></label>
+    <button type="button" id="copy" disabled>Copy</button>
+  </div>
+
+  <p id="status" role="status"></p>
+  <pre id="art"></pre>
+
+  <script src="ascii.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -3,14 +3,16 @@
 @layer tokens {
   :root {
     color-scheme: light dark;
-    --bg: light-dark(#f6f6f8, #14141a);
-    --surface: light-dark(#fff, #1e1e27);
-    --text: light-dark(#1b1b22, #e8e8ee);
-    --muted: light-dark(#5c5c6a, #a0a0b0);
-    --border: light-dark(#e4e4ec, #2e2e3a);
-    --accent: light-dark(#15803d, #4ade80);
-    --on-accent: light-dark(#fff, #14141a);
-    --radius: 0.5rem;
+    /* paper and ink, with one print-shop orange */
+    --bg: light-dark(#f2ede3, #171512);
+    --surface: light-dark(#fbf8f1, #211e1a);
+    --text: light-dark(#1f1b16, #ede6d8);
+    --muted: light-dark(#6b6255, #aba290);
+    --border: light-dark(#1f1b16, #6f675a);
+    --accent: light-dark(#b23c0c, #ff8a4c);
+    --on-accent: light-dark(#fff, #171512);
+    --shadow: light-dark(#1f1b16, #000);
+    --mono: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
     --space: clamp(1rem, 2.5vw, 1.5rem);
   }
 }
@@ -20,7 +22,8 @@
   [hidden] { display: none !important; }
   body {
     margin: 0;
-    font-family: system-ui, sans-serif;
+    font-family: var(--mono);
+    font-size: 0.95rem;
     line-height: 1.5;
     background: var(--bg);
     color: var(--text);
@@ -39,14 +42,14 @@
 @layer components {
   .card {
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border: 2px solid var(--border);
+    box-shadow: 6px 6px 0 var(--shadow);
     padding: var(--space);
   }
   button, select {
     font: inherit;
-    border-radius: 0.4rem;
-    border: 1px solid var(--border);
+    border-radius: 0;
+    border: 2px solid var(--border);
     background: var(--surface);
     color: var(--text);
     padding: 0.5rem 0.9rem;
@@ -54,19 +57,17 @@
   }
   button {
     background: var(--accent);
-    border-color: var(--accent);
     color: var(--on-accent);
-    transition: background-color 0.15s;
-    &:hover { filter: brightness(1.1); }
-    &.ghost {
-      background: transparent;
-      border-color: var(--accent);
-      color: var(--text);
-      &:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
-    }
+    font-weight: 700;
+    box-shadow: 3px 3px 0 var(--shadow);
+    transition: translate 0.1s, box-shadow 0.1s;
+    &:hover { translate: -1px -1px; box-shadow: 4px 4px 0 var(--shadow); }
+    &:active { translate: 3px 3px; box-shadow: 0 0 0 var(--shadow); }
+    &.ghost { background: var(--surface); color: var(--text); }
     &.link {
       background: none;
       border: 0;
+      box-shadow: none;
       color: var(--accent);
       text-decoration: underline;
     }
@@ -89,7 +90,15 @@
     justify-content: space-between;
     align-items: baseline;
     gap: 0.5rem;
-    h1 { font-size: clamp(1.25rem, 4vw, 1.75rem); margin: 0; }
+    padding-bottom: 0.75rem;
+    border-bottom: 2px dashed var(--border);
+    h1 {
+      font-size: clamp(1.4rem, 5vw, 2rem);
+      margin: 0;
+      letter-spacing: -0.04em;
+      &::before { content: "> "; color: var(--accent); }
+      &::after { content: "_"; color: var(--accent); }
+    }
     p { margin: 0; color: var(--muted); font-size: 0.9rem; }
   }
   .dropzone {
@@ -100,7 +109,6 @@
       gap: 0.4rem;
       padding: clamp(2rem, 8vw, 4rem) 1rem;
       border: 2px dashed var(--border);
-      border-radius: var(--radius);
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s;
       &:hover, &:has(:focus-visible) { border-color: var(--accent); }
@@ -127,22 +135,21 @@
     /* on narrow screens the art comes first */
     @media (width < 56rem) { order: 1; }
     figure { margin: 0; text-align: center; }
-    img { max-width: 100%; max-height: 12rem; border-radius: 0.4rem; }
+    img { max-width: 100%; max-height: 12rem; border: 2px solid var(--border); }
     figcaption { color: var(--muted); font-size: 0.85rem; overflow-wrap: anywhere; }
   }
   .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
   .paper {
     container-type: inline-size;
-    background: #fff;
-    color: #111;
-    border-radius: 0.4rem;
-    border: 1px solid var(--border);
+    background: #fffdf7;
+    color: #1f1b16;
+    border: 2px solid var(--border);
     padding: 0.75rem;
     overflow: auto;
-    &.inverted { background: #0b0c10; color: #eee; }
+    &.inverted { background: #14120f; color: #ede6d8; }
     pre {
       /* scale the characters so the whole picture fits the panel and the window */
-      font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+      font-family: var(--mono);
       font-size: min(100cqi / (var(--cols, 100) * 0.61), 75vh / var(--rows, 60));
       line-height: 1;
       width: max-content;

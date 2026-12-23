@@ -2,7 +2,9 @@
 
 Turn images into ASCII art in the browser. Plain HTML, CSS and JavaScript, with no dependencies and no build step. Images are processed locally and never uploaded.
 
-## Run
+**Demo:** https://kartikanand.github.io/img2art/
+
+## Run locally
 
 ```sh
 python3 -m http.server
